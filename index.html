@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF6E6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leafy Licks">
+<title>Leafy Licks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: pastel ice-cream parlour. Pistachio + strawberry + mango on cream. Chunky rounded type, scoop-shaped number. */
+:root{
+  --bg:#FFF6E6; --card:#FFFFFF; --ink:#2B2A33; --muted:#7A7468;
+  --leaf:#2F8F5B; --mint:#CDEFD9; --pink:#FF86A8; --pink-soft:#FFD9E3; --mango:#FFC247;
+  --line:#F0E2C8; --shadow:0 6px 0 rgba(43,42,51,.08);
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1E2420; --card:#2A322C; --ink:#FFF6E6; --muted:#B9B3A3; --leaf:#5BD08A; --mint:#2F4A3A;
+  --pink:#FF86A8; --pink-soft:#4A2D38; --mango:#FFC247; --line:#3C463E; --shadow:0 6px 0 rgba(0,0,0,.25); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#1E2420; --card:#2A322C; --ink:#FFF6E6; --muted:#B9B3A3; --leaf:#5BD08A; --mint:#2F4A3A;
+  --pink:#FF86A8; --pink-soft:#4A2D38; --mango:#FFC247; --line:#3C463E; --shadow:0 6px 0 rgba(0,0,0,.25); color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.45;padding-bottom:84px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg i{position:absolute;bottom:-80px;border-radius:50%;opacity:.5;animation:rise linear infinite}
+.bg i:nth-child(1){left:6%;width:40px;height:40px;background:var(--pink);animation-duration:16s}
+.bg i:nth-child(2){left:18%;width:22px;height:22px;background:var(--mango);animation-duration:12s;animation-delay:-4s}
+.bg i:nth-child(3){left:32%;width:56px;height:56px;background:var(--mint);animation-duration:20s;animation-delay:-9s}
+.bg i:nth-child(4){left:48%;width:28px;height:28px;background:var(--pink);animation-duration:14s;animation-delay:-2s}
+.bg i:nth-child(5){left:63%;width:46px;height:46px;background:var(--mango);animation-duration:18s;animation-delay:-11s}
+.bg i:nth-child(6){left:77%;width:26px;height:26px;background:var(--mint);animation-duration:13s;animation-delay:-6s}
+.bg i:nth-child(7){left:90%;width:50px;height:50px;background:var(--pink);animation-duration:21s;animation-delay:-14s}
+@keyframes rise{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(18px)}to{transform:translateY(-120vh) translateX(-14px)}}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-10deg)}94%{transform:rotate(8deg)}98%{transform:rotate(-4deg)}}
+@keyframes drop{0%{transform:translateY(-120px) scale(1,1);opacity:0}55%{transform:translateY(0) scale(1.12,.86);opacity:1}75%{transform:translateY(-14px) scale(.95,1.06)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes slidein{from{transform:translateX(-18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes shimmer{from{background-position:0 0}to{background-position:40px 0}}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.06)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.top svg{animation:wiggle 5s ease-in-out infinite;transform-origin:50% 80%}
+.top,main{position:relative;z-index:1}
+.scoop{animation:drop .9s cubic-bezier(.3,1.2,.5,1) both}
+.cone{animation:slidein .6s .3s both}
+.big{animation:pulse 2s ease-in-out infinite}
+.bar i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px)!important;background-color:var(--leaf);animation:shimmer 1s linear infinite}
+.list li{animation:slidein .4s ease-out both}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.pill{animation:sway 3s ease-in-out infinite;transform-origin:left center}
+.lucky .l2{animation:bounce 1s ease-in-out infinite}
+.lucky .l4{animation:pulse 1.2s ease-in-out infinite}
+.modal .box{animation:drop .7s cubic-bezier(.3,1.2,.5,1) both}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:18px 16px 6px;max-width:560px;margin:0 auto}
+.top svg{width:54px;height:54px;flex:none}
+.brand{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.5px}
+.brand span{color:var(--pink)}
+.tag{font-size:14px;color:var(--muted);margin-top:-2px}
+</style>
+<header class="top">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M6 44 C6 26 24 20 50 24 C54 44 38 58 12 54 C8 52 6 48 6 44Z" fill="#2F8F5B"/>
+    <path d="M10 52 C22 40 34 34 48 28" stroke="#CDEFD9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="36" cy="20" r="13" fill="#FF86A8"/>
+    <path d="M24 24 q3 9 6 0 q3 9 6 0 q3 9 6 0 q3 9 6 0" fill="#FF86A8" stroke="#FF86A8" stroke-width="2"/>
+    <circle cx="31" cy="15" r="3" fill="#fff" opacity=".55"/>
+    <rect x="46" y="8" width="9" height="9" rx="2" fill="#FFC247" transform="rotate(14 50 12)"/>
+  </svg>
+  <div><div class="brand">Leafy <span>Licks</span></div><div class="tag">Ice cream on a leaf, with a twist of cubes</div></div>
+</header>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:12px 16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px 20px;box-shadow:var(--shadow)}
+.hello h1{font-size:34px}
+.hello p{color:var(--muted);margin:8px 0 18px}
+.pill{display:inline-block;background:var(--pink-soft);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:18px}
+input:focus{border-color:var(--leaf);outline:none}
+.err{color:#D2365F;font-weight:700;min-height:24px;margin-top:8px;font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 20px;font-family:var(--display);font-weight:800;font-size:21px;cursor:pointer;background:var(--pink);color:#2B2A33;box-shadow:0 5px 0 #D95D82;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D95D82}
+.btn.alt{background:var(--mango);box-shadow:0 5px 0 #D79B1C}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;color:var(--ink);font-size:17px;padding:10px 16px;width:auto;display:inline-block}
+.rule{display:flex;gap:10px;align-items:center;margin-top:16px;color:var(--muted);font-size:15px}
+.rule b{color:var(--leaf)}
+</style>
+<main>
+<section id="v-customer" class="view on">
+  <div id="formCard" class="card hello">
+    <span class="pill">Every 50th customer eats free</span>
+    <h1>Scan, scoop and see your number</h1>
+    <p>Tell us your name and get your customer number. Could you be our lucky one?</p>
+    <form id="joinForm" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" maxlength="30" placeholder="e.g. Rahul">
+      <label for="mobile">Mobile number</label>
+      <input id="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit">Get my number</button>
+    </form>
+    <div class="rule">🍦 <span>Lucky numbers: <b>#1</b> and every <b>50th</b> customer</span></div>
+  </div>
+
+  <div id="resultCard" class="card" hidden>
+    <div class="scoopwrap">
+      <div class="scoop" aria-live="polite">
+        <div class="sl">Customer</div><div class="sn" id="myNum">0</div>
+      </div>
+      <div class="cone" aria-hidden="true"></div>
+    </div>
+    <h2 id="myMsg" style="text-align:center;font-size:26px;margin-top:6px"></h2>
+    <p id="mySub" style="text-align:center;color:var(--muted);margin:6px 0 16px"></p>
+    <div class="bar" aria-hidden="true"><i id="myBar"></i></div>
+    <button class="btn ghost" id="again" type="button" style="margin:18px auto 0">Next customer</button>
+  </div>
+</section>
+
+<section id="v-screen" class="view">
+  <div class="card" style="text-align:center">
+    <span class="pill">Shop screen</span>
+    <h2 style="font-size:30px">Next lucky customer</h2>
+    <div class="big" id="nextLucky">#50</div>
+    <div class="bar" aria-hidden="true"><i id="scrBar"></i></div>
+    <p id="scrAway" style="font-family:var(--display);font-size:24px;font-weight:700;margin:12px 0 0"></p>
+  </div>
+  <h3 style="margin:22px 4px 10px;font-size:22px">Latest customers</h3>
+  <ul id="latest" class="list"></ul>
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn alt" id="previewLucky" type="button" style="display:inline-block;width:auto;font-size:18px;padding:12px 24px">Preview the 50th customer screen</button>
+    <p style="color:var(--muted);font-size:14px;margin:8px 0 0">Shows how this screen looks when a lucky customer joins. Nothing is saved.</p>
+  </div>
+</section>
+
+<section id="v-cashier" class="view">
+  <div class="card">
+    <span class="pill">Cashier</span>
+    <h2 style="font-size:28px">Lucky winners</h2>
+    <p style="color:var(--muted);margin:6px 0 12px">Tap Redeem after you hand over the free ice cream.</p>
+    <ul id="winners" class="list"></ul>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:20px">Today so far</h3>
+    <p id="stats" style="margin:6px 0 14px;color:var(--muted)"></p>
+    <button class="btn ghost" id="reset" type="button">Reset all customers</button>
+  </div>
+</section>
+</main>
+
+<style>
+.scoopwrap{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.scoop{width:200px;height:190px;border-radius:50% 50% 46% 46%;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:inset -14px -14px 0 rgba(0,0,0,.07),inset 12px 12px 0 rgba(255,255,255,.28);color:#2B2A33}
+.scoop::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:36px;background:radial-gradient(circle at 20px 0,var(--pink) 20px,transparent 21px) 0 0/40px 36px repeat-x;z-index:-1}
+.sl{font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.14em}
+.sn{font-family:var(--display);font-weight:800;font-size:76px;line-height:1}
+.cone{width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-top:100px solid #E5A457;margin-top:6px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.bar{height:16px;background:var(--mint);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),#7FD6A0);border-radius:999px;transition:width .6s}
+.big{font-family:var(--display);font-weight:800;font-size:84px;color:var(--pink);line-height:1.1;margin:6px 0 10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list li{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 14px}
+.list .n{font-family:var(--display);font-weight:800;font-size:22px;min-width:56px;color:var(--leaf)}
+.list .w{flex:1;min-width:0;overflow-wrap:anywhere}
+.list .w small{display:block;color:var(--muted);font-size:14px}
+.list .star{background:var(--mango);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#2B2A33}
+.list .done{color:var(--leaf);font-weight:700}
+.list .btn{width:auto;font-size:16px;padding:8px 16px;box-shadow:0 3px 0 #D79B1C}
+.empty{color:var(--muted);text-align:center;padding:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.nav a{flex:1;max-width:180px;text-align:center;text-decoration:none;color:var(--muted);font-weight:700;padding:10px 6px;border-radius:999px;font-size:15px}
+.nav a.on{background:var(--mint);color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(43,42,51,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border-radius:32px;padding:28px 22px;max-width:420px;width:100%;text-align:center;border:3px solid var(--mango);position:relative;z-index:22}
+.modal .box h2{font-size:34px;color:var(--pink)}
+.modal .code{font-family:var(--display);font-weight:800;font-size:44px;background:var(--mango);color:#2B2A33;border-radius:20px;padding:6px 16px;display:inline-block;margin:12px 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:21;width:100%;height:100%}
+</style>
+<nav class="nav" aria-label="Screens">
+  <a href="#customer" id="n-customer">Get number</a>
+  <a href="#screen" id="n-screen">Shop screen</a>
+  <a href="#cashier" id="n-cashier">Cashier</a>
+</nav>
+<style>
+.lucky{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#FFD9E3 0,#FF86A8 60%,#E9608A 100%);color:#2B2A33}
+.lucky.on{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.lucky .l1{font-family:var(--display);font-weight:700;font-size:clamp(22px,4vw,40px);letter-spacing:.12em;text-transform:uppercase}
+.lucky .l2{font-family:var(--display);font-weight:800;font-size:clamp(90px,24vw,260px);line-height:1;margin:4px 0}
+.lucky .l3{font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,80px);line-height:1.1;overflow-wrap:anywhere}
+.lucky .l4{font-family:var(--display);font-weight:700;font-size:clamp(22px,4.4vw,48px);margin-top:14px;background:#FFC247;border-radius:999px;padding:8px 28px}
+.lucky .l5{margin-top:22px;font-size:15px;opacity:.75}
+</style>
+<div class="lucky" id="lucky" role="alert">
+  <div class="l1">Congratulations!</div>
+  <div class="l2" id="lkNum">#50</div>
+  <div class="l3" id="lkName"></div>
+  <div class="l4">You win a FREE ice cream 🍦</div>
+  <div class="l5">Tap anywhere to close</div>
+</div>
+<div class="modal" id="win" role="dialog" aria-modal="true" aria-labelledby="winT">
+  <div class="box">
+    <div style="font-size:54px" aria-hidden="true">🍦</div>
+    <h2 id="winT">Congratulations!</h2>
+    <p id="winM" style="margin:8px 0"></p>
+    <div class="code" id="winC"></div>
+    <p style="color:var(--muted);margin:0 0 16px">Show this screen to the cashier for your free ice cream.</p>
+    <button class="btn alt" id="winOk" type="button">Yay, got it</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+  var LUCKY_EVERY = 50;            // every 50th customer eats free
+  var FIRST_FREE = true;           // customer #1 is lucky too
+  var KEY = "leafylicks-v1";
+  var mem = {count:0, entries:[]};
+
+  function load(){
+    try{ var raw = localStorage.getItem(KEY); if(raw){ var d = JSON.parse(raw); if(d && d.entries) mem = d; } }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function isLucky(n){ return (FIRST_FREE && n===1) || n % LUCKY_EVERY === 0; }
+  function nextLucky(count){
+    var n = count + 1;
+    while(!isLucky(n)) n++;
+    return n;
+  }
+  function maskMobile(m){ return m.slice(0,2) + "••••••" + m.slice(-2); }
+  function ord(n){ var s=["th","st","nd","rd"], v=n%100; return n + (s[(v-20)%10]||s[v]||s[0]); }
+  function $(id){ return document.getElementById(id); }
+  function txt(el, t){ el.textContent = t; }
+  function countUp(el, to){
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches || to<2){ el.textContent = to; return; }
+    var t0 = performance.now(), dur = 900;
+    (function step(now){
+      var p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.max(1, Math.round(to*e));
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // ---- views
+  var views = ["customer","screen","cashier"];
+  function route(){
+    var h = (location.hash||"").replace("#","");
+    if(views.indexOf(h)<0) h = "customer";
+    views.forEach(function(v){
+      $("v-"+v).classList.toggle("on", v===h);
+      $("n-"+v).classList.toggle("on", v===h);
+    });
+    render();
+  }
+  window.addEventListener("hashchange", route);
+
+  // ---- render
+  function progressTo(count){
+    var prev = 0, nxt = nextLucky(count);
+    for(var i=count;i>=0;i--){ if(i>0 && isLucky(i)){ prev=i; break; } }
+    var span = nxt - prev || 1;
+    return Math.max(4, Math.min(100, ((count - prev)/span)*100));
+  }
+  function render(){
+    var count = mem.count, nxt = nextLucky(count);
+    txt($("nextLucky"), "#"+nxt);
+    $("scrBar").style.width = progressTo(count)+"%";
+    var away = nxt - count;
+    txt($("scrAway"), away===1 ? "The very next customer wins!" : away+" more customers to go");
+
+    var ul = $("latest"); ul.textContent = "";
+    var last = mem.entries.slice(-8).reverse();
+    if(!last.length){ var e = document.createElement("li"); e.className="empty"; e.textContent="No customers yet. Be the first!"; ul.appendChild(e); }
+    last.forEach(function(en){
+      var li = document.createElement("li");
+      var n = document.createElement("span"); n.className="n"; n.textContent="#"+en.n;
+      var w = document.createElement("span"); w.className="w"; w.textContent=en.name;
+      var sm = document.createElement("small"); sm.textContent=maskMobile(en.mobile); w.appendChild(sm);
+      li.appendChild(n); li.appendChild(w);
+      if(en.lucky){ var s=document.createElement("span"); s.className="star"; s.textContent="Lucky"; li.appendChild(s); }
+      ul.appendChild(li);
+    });
+
+    var wl = $("winners"); wl.textContent = "";
+    var wins = mem.entries.filter(function(e){return e.lucky;}).reverse();
+    if(!wins.length){ var e2=document.createElement("li"); e2.className="empty"; e2.textContent="No lucky winners yet."; wl.appendChild(e2); }
+    wins.forEach(function(en){
+      var li = document.createElement("li");
+      var n = document.createElement("span"); n.className="n"; n.textContent="#"+en.n;
+      var w = document.createElement("span"); w.className="w"; w.textContent=en.name;
+      var sm = document.createElement("small"); sm.textContent=en.mobile; w.appendChild(sm);
+      li.appendChild(n); li.appendChild(w);
+      if(en.redeemed){ var d=document.createElement("span"); d.className="done"; d.textContent="Redeemed"; li.appendChild(d); }
+      else{
+        var b=document.createElement("button"); b.className="btn alt"; b.type="button"; b.textContent="Redeem";
+        b.addEventListener("click", function(){ en.redeemed=true; save(); render(); });
+        li.appendChild(b);
+      }
+      wl.appendChild(li);
+    });
+    var t = today();
+    var todays = mem.entries.filter(function(e){return e.day===t;}).length;
+    txt($("stats"), todays+" customers today, "+mem.count+" in total, "+wins.filter(function(e){return e.redeemed;}).length+" of "+wins.length+" free ice creams given.");
+  }
+
+  // ---- join
+  function showResult(en, repeat){
+    $("formCard").hidden = true; $("resultCard").hidden = false;
+    countUp($("myNum"), en.n);
+    if(repeat){
+      txt($("myMsg"), "Welcome back, "+en.name+"!");
+      txt($("mySub"), "You already have number #"+en.n+" today.");
+    }else if(en.lucky){
+      txt($("myMsg"), "You're our lucky one!");
+      txt($("mySub"), "Your ice cream is on us.");
+    }else{
+      var nx = nextLucky(mem.count), away = nx - mem.count;
+      txt($("myMsg"), "Hi "+en.name+", you're "+ord(en.n)+"!");
+      txt($("mySub"), away===1 ? "The next customer is our lucky winner." : "Lucky customer #"+nx+" is "+away+" away. Tell your friends!");
+    }
+    $("myBar").style.width = progressTo(mem.count)+"%";
+  }
+  $("joinForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("name").value.trim().replace(/\s+/g," ");
+    var mobile = $("mobile").value.replace(/\D/g,"");
+    var err = $("err");
+    if(name.length < 2){ txt(err,"Please enter your name."); $("name").focus(); return; }
+    if(!/^[6-9]\d{9}$/.test(mobile)){ txt(err,"Enter a 10-digit mobile number that starts with 6, 7, 8 or 9."); $("mobile").focus(); return; }
+    txt(err,"");
+    var t = today();
+    var dup = mem.entries.filter(function(e){return e.mobile===mobile && e.day===t;})[0];
+    if(dup){ showResult(dup, true); return; }
+    mem.count += 1;
+    var en = {n:mem.count, name:name, mobile:mobile, day:t, lucky:isLucky(mem.count), redeemed:false, time:Date.now()};
+    mem.entries.push(en); save();
+    showResult(en, false); render();
+    if(en.lucky) celebrate(en);
+  });
+  $("again").addEventListener("click", function(){
+    $("joinForm").reset(); txt($("err"),"");
+    $("resultCard").hidden = true; $("formCard").hidden = false; $("name").focus();
+  });
+
+  // ---- reset (two taps)
+  var resetArmed = false, resetTimer;
+  $("reset").addEventListener("click", function(){
+    var b = $("reset");
+    if(!resetArmed){ resetArmed = true; b.textContent = "Tap again to erase everything"; clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){ resetArmed=false; b.textContent="Reset all customers"; }, 3500); return; }
+    mem = {count:0, entries:[]}; save(); resetArmed=false; b.textContent="Reset all customers"; render();
+  });
+
+  // ---- celebration
+  var cv = $("confetti"), cx = cv.getContext("2d"), parts = [], raf = 0;
+  function sizeCanvas(){ cv.width = innerWidth; cv.height = innerHeight; }
+  window.addEventListener("resize", sizeCanvas); sizeCanvas();
+  function celebrate(en){
+    txt($("winM"), "You're our "+ord(en.n)+" customer, "+en.name+"!");
+    txt($("winC"), "FREE #"+en.n);
+    $("win").classList.add("on"); $("winOk").focus();
+    var cols = ["#FF86A8","#FFC247","#2F8F5B","#CDEFD9","#FFFFFF"];
+    parts = [];
+    for(var i=0;i<140;i++){
+      parts.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.5, r:4+Math.random()*6,
+        vx:(Math.random()-.5)*3, vy:2+Math.random()*4, c:cols[i%cols.length], a:Math.random()*6, va:(Math.random()-.5)*.3});
+    }
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches){ return; }
+    cancelAnimationFrame(raf); tick();
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c; cx.fillRect(-p.r,-p.r/2,p.r*2,p.r); cx.restore();
+    });
+    parts = parts.filter(function(p){return p.y < cv.height+20;});
+    if(parts.length) raf = requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height);
+  }
+  $("winOk").addEventListener("click", function(){ $("win").classList.remove("on"); parts=[]; cx.clearRect(0,0,cv.width,cv.height); });
+
+  var luckyTimer;
+  function showLucky(en){
+    txt($("lkNum"), "#"+en.n); txt($("lkName"), en.name);
+    $("lucky").classList.add("on");
+    var cols = ["#FFFFFF","#FFC247","#2F8F5B","#CDEFD9","#2B2A33"];
+    parts = [];
+    for(var i=0;i<180;i++){
+      parts.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.6, r:5+Math.random()*7,
+        vx:(Math.random()-.5)*3, vy:2+Math.random()*4, c:cols[i%cols.length], a:Math.random()*6, va:(Math.random()-.5)*.3});
+    }
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ cancelAnimationFrame(raf); tick(); }
+    clearTimeout(luckyTimer); luckyTimer = setTimeout(closeLucky, 15000);
+  }
+  function closeLucky(){ $("lucky").classList.remove("on"); parts=[]; cx.clearRect(0,0,cv.width,cv.height); }
+  $("lucky").addEventListener("click", closeLucky);
+  $("previewLucky").addEventListener("click", function(){ showLucky({n:50, name:"Rahul"}); });
+
+  window.addEventListener("storage", function(e){
+    if(e.key!==KEY) return;
+    var before = mem.count; load(); render();
+    var last = mem.entries[mem.entries.length-1];
+    if(last && last.lucky && last.n>before && $("v-screen").classList.contains("on")) showLucky(last);
+  });
+  load(); route();
+})();
+</script>
+</body>
+</html>
