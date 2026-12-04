@@ -124,15 +124,15 @@ input:focus{border-color:var(--leaf);outline:none}
   <div id="resultCard" class="card" hidden>
     <div class="scoopwrap">
       <div class="scoop" aria-live="polite">
-        <div class="sl">Customer</div><div class="sn" id="myNum">0</div>
+        <div class="sl" id="myLbl">Your flavour today</div><div class="sn fl" id="myNum"></div>
       </div>
       <div class="cone" aria-hidden="true"></div>
     </div>
     <h2 id="myMsg" style="text-align:center;font-size:26px;margin-top:6px"></h2>
     <p id="mySub" style="text-align:center;color:var(--muted);margin:6px 0 16px"></p>
-    <div class="bar" aria-hidden="true"><i id="myBar"></i></div>
     <button class="btn ghost" id="again" type="button" style="margin:18px auto 0">Next customer</button>
   </div>
+  <div style="text-align:center;margin-top:18px"><button class="staff" id="staffBtn" type="button">Staff</button></div>
 </section>
 
 <section id="v-screen" class="view">
@@ -195,10 +195,17 @@ input:focus{border-color:var(--leaf);outline:none}
 .modal .code{font-family:var(--display);font-weight:800;font-size:44px;background:var(--mango);color:#2B2A33;border-radius:20px;padding:6px 16px;display:inline-block;margin:12px 0}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:21;width:100%;height:100%}
 </style>
-<nav class="nav" aria-label="Screens">
+<style>
+.sn.fl{font-size:30px;line-height:1.1;padding:4px 16px;text-align:center;margin-top:6px}
+.staff{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 12px;opacity:.7}
+.nav button{flex:1;max-width:180px;border:0;background:none;color:var(--muted);font-weight:700;padding:10px 6px;border-radius:999px;font-size:15px;cursor:pointer}
+.nav[hidden]{display:none}
+</style>
+<nav class="nav" id="nav" aria-label="Screens" hidden>
   <a href="#customer" id="n-customer">Get number</a>
   <a href="#screen" id="n-screen">Shop screen</a>
   <a href="#cashier" id="n-cashier">Cashier</a>
+  <button type="button" id="lockBtn">Lock</button>
 </nav>
 <style>
 .lucky{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#FFD9E3 0,#FF86A8 60%,#E9608A 100%);color:#2B2A33}
@@ -227,6 +234,15 @@ input:focus{border-color:var(--leaf);outline:none}
     <button class="btn alt" id="winOk" type="button">Yay, got it</button>
   </div>
 </div>
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinT">
+  <div class="box">
+    <h2 id="pinT" style="font-size:28px;color:var(--ink)">Staff PIN</h2>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Staff PIN" style="text-align:center;margin:14px 0 4px">
+    <div class="err" id="pinErr" role="alert"></div>
+    <button class="btn" id="pinOk" type="button">Unlock</button>
+    <button class="btn ghost" id="pinCancel" type="button" style="margin:12px auto 0">Cancel</button>
+  </div>
+</div>
 <canvas id="confetti"></canvas>
 
 <script>
@@ -234,6 +250,9 @@ input:focus{border-color:var(--leaf);outline:none}
   var LUCKY_EVERY = 50;            // every 50th customer eats free
   var FIRST_FREE = true;           // customer #1 is lucky too
   var KEY = "leafylicks-v1";
+  var ADMIN_PIN = "1234";          // change this to your own staff PIN
+  var admin = false;               // the app always opens in public mode
+  var FLAVOURS = ["Mango Mania","Kokum Kiss","Guava Glow","Kulfi Dream","Chocolate Cloud","Jamun Jazz","Mint Splash","Orange Zing","Vanilla Velvet","Cardamom Chill"];
   var mem = {count:0, entries:[]};
 
   function load(){
@@ -265,7 +284,10 @@ input:focus{border-color:var(--leaf);outline:none}
   var views = ["customer","screen","cashier"];
   function route(){
     var h = (location.hash||"").replace("#","");
-    if(views.indexOf(h)<0) h = "customer";
+    if(views.indexOf(h)<0 || !admin) h = "customer";
+    $("nav").hidden = !admin;
+    $("staffBtn").hidden = admin;
+    document.body.style.paddingBottom = admin ? "84px" : "24px";
     views.forEach(function(v){
       $("v-"+v).classList.toggle("on", v===h);
       $("n-"+v).classList.toggle("on", v===h);
@@ -326,19 +348,22 @@ input:focus{border-color:var(--leaf);outline:none}
   // ---- join
   function showResult(en, repeat){
     $("formCard").hidden = true; $("resultCard").hidden = false;
-    countUp($("myNum"), en.n);
     if(repeat){
+      txt($("myLbl"), "Your flavour today");
+      txt($("myNum"), en.flavour || FLAVOURS[0]);
       txt($("myMsg"), "Welcome back, "+en.name+"!");
-      txt($("mySub"), "You already have number #"+en.n+" today.");
+      txt($("mySub"), "You're already in today's lucky draw.");
     }else if(en.lucky){
-      txt($("myMsg"), "You're our lucky one!");
+      txt($("myLbl"), "Winner");
+      txt($("myNum"), "You win!");
+      txt($("myMsg"), "You're our lucky one, "+en.name+"!");
       txt($("mySub"), "Your ice cream is on us.");
     }else{
-      var nx = nextLucky(mem.count), away = nx - mem.count;
-      txt($("myMsg"), "Hi "+en.name+", you're "+ord(en.n)+"!");
-      txt($("mySub"), away===1 ? "The next customer is our lucky winner." : "Lucky customer #"+nx+" is "+away+" away. Tell your friends!");
+      txt($("myLbl"), "Your flavour today");
+      txt($("myNum"), en.flavour);
+      txt($("myMsg"), "Thanks, "+en.name+"!");
+      txt($("mySub"), "You're in the lucky draw. Any customer could be our next winner.");
     }
-    $("myBar").style.width = progressTo(mem.count)+"%";
   }
   $("joinForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -352,7 +377,7 @@ input:focus{border-color:var(--leaf);outline:none}
     var dup = mem.entries.filter(function(e){return e.mobile===mobile && e.day===t;})[0];
     if(dup){ showResult(dup, true); return; }
     mem.count += 1;
-    var en = {n:mem.count, name:name, mobile:mobile, day:t, lucky:isLucky(mem.count), redeemed:false, time:Date.now()};
+    var en = {n:mem.count, name:name, mobile:mobile, day:t, lucky:isLucky(mem.count), redeemed:false, time:Date.now(), flavour:FLAVOURS[Math.floor(Math.random()*FLAVOURS.length)]};
     mem.entries.push(en); save();
     showResult(en, false); render();
     if(en.lucky) celebrate(en);
@@ -422,6 +447,19 @@ input:focus{border-color:var(--leaf);outline:none}
     var last = mem.entries[mem.entries.length-1];
     if(last && last.lucky && last.n>before && $("v-screen").classList.contains("on")) showLucky(last);
   });
+  // ---- staff lock
+  function openPin(){ $("pin").value=""; txt($("pinErr"),""); $("pinModal").classList.add("on"); $("pin").focus(); }
+  function closePin(){ $("pinModal").classList.remove("on"); }
+  function tryPin(){
+    if($("pin").value === ADMIN_PIN){ admin = true; closePin(); location.hash = "screen"; route(); }
+    else { txt($("pinErr"), "Wrong PIN. Try again."); $("pin").select(); }
+  }
+  $("staffBtn").addEventListener("click", openPin);
+  $("pinOk").addEventListener("click", tryPin);
+  $("pinCancel").addEventListener("click", closePin);
+  $("pin").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); tryPin(); } });
+  $("lockBtn").addEventListener("click", function(){ admin = false; location.hash = "customer"; route(); });
+
   load(); route();
 })();
 </script>
