@@ -35,7 +35,10 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
-
+      - name: Add the Leafy Licks app icon
+        run: |
+          mkdir -p android/app/src/main/res
+          unzip -o android-icons.zip -d android/app/src/main/res
       - name: Build the APK
         run: |
           cd android
