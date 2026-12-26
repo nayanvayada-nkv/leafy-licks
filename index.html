@@ -105,6 +105,10 @@ main{position:relative;z-index:1}
     <div class="tag">Ice cream on a leaf, with a twist of cubes</div></div>
   </div>
 </header>
+<div class="staffbar" id="staffbar" hidden><div class="sbin">
+  <button type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="b3"><i></i><i></i><i></i></span><span>Menu</span></button>
+  <span class="ptitle" id="pageTitle"></span>
+</div></div>
 <div id="splash" aria-hidden="true"><img class="sh" id="spH" alt=""><img class="sw" id="spW" alt=""><div class="st">Ice cream on a leaf, with a twist of cubes</div></div>
 <link rel="icon" href="data:image/webp;base64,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">
 
@@ -155,6 +159,7 @@ input:focus{border-color:var(--leaf);outline:none}
     <p id="mySub" style="text-align:center;color:var(--muted);margin:6px 0 10px"></p>
     <p id="myOrder" style="text-align:center;font-weight:800;margin:0 0 6px" hidden></p>
     <div id="payInfo" style="text-align:center" hidden>
+      <div class="paytick" id="payTick" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 25 L21 35 L38 14"/></svg></div>
       <div id="payQrHost" class="qrbox qrbig" hidden></div>
       <p id="payAmt" class="payamt" style="font-size:30px;margin:10px 0 0"></p>
       <p id="payNote" style="color:var(--muted);margin:4px 0 0"></p>
@@ -187,7 +192,7 @@ input:focus{border-color:var(--leaf);outline:none}
   </div>
 </section>
 
-<section id="v-cashier" class="view">
+<section id="v-orders" class="view">
   <div class="card">
     <span class="pill">Cashier</span>
     <h2 style="font-size:28px">Orders</h2>
@@ -195,31 +200,83 @@ input:focus{border-color:var(--leaf);outline:none}
     <div class="chips" id="orderChips" style="margin:0 0 10px"></div>
     <ul id="orders" class="list"></ul>
   </div>
+</section>
+<section id="v-today" class="view">
+  <div class="card">
+    <span class="pill">Today</span>
+    <h2 style="font-size:28px">Today so far</h2>
+    <div class="tiles">
+      <div class="tile"><b id="tCust">0</b><span>Customers today</span></div>
+      <div class="tile hot"><b id="tWait">0</b><span>Orders waiting</span></div>
+      <div class="tile"><b id="tServed">0</b><span>Served</span></div>
+      <div class="tile"><b id="tSales">&#8377;0</b><span>Sales</span></div>
+      <div class="tile"><b id="tPaid">&#8377;0</b><span>Marked paid</span></div>
+      <div class="tile"><b id="tTotal">0</b><span>Customers in total</span></div>
+      <div class="tile"><b id="tCash">&#8377;0</b><span>Cash</span></div>
+      <div class="tile"><b id="tQr">&#8377;0</b><span>QR</span></div>
+    </div>
+    <p id="stats" style="margin:10px 0 4px;color:var(--muted)"></p>
+    <p id="stats2" style="margin:0 0 14px;color:var(--muted)"></p>
+    <button class="btn ghost" id="soundBtn" type="button" style="margin-right:8px">Sound: on</button>
+    <button class="btn ghost" id="reset" type="button">Reset all customers</button>
+  </div>
   <div class="card" style="margin-top:16px">
+    <span class="pill">Reports</span>
+    <h2 style="font-size:28px">Share or export</h2>
+    <p style="color:var(--muted);margin:6px 0 4px">Pick the days, then share a short summary or save a sales file.</p>
+    <div class="chips" id="expChips"></div>
+    <div class="daterow" id="expDates" hidden>
+      <div><label for="eFrom">From</label><input type="date" id="eFrom"></div>
+      <div><label for="eTo">To</label><input type="date" id="eTo"></div>
+    </div>
+    <p class="rnote" id="expNote"></p>
+    <div class="btnrow">
+      <button class="btn alt" id="expShare" type="button">Share summary</button>
+      <button class="btn ghost" id="expFile" type="button">Export sales file</button>
+    </div>
+    <p id="expMsg" style="color:var(--muted);margin:12px 0 0;font-weight:700"></p>
+    <p style="color:var(--muted);margin:8px 0 0;font-size:14px">The sales file has customers' mobile numbers. Share it only with your partner or yourself.</p>
+  </div>
+</section>
+<section id="v-popular" class="view">
+  <div class="card">
     <span class="pill">Popularity</span>
     <h2 style="font-size:28px">What sells most</h2>
-    <div class="chips" id="dayChips"></div>
+    <div class="chips" id="rangeChips"></div>
+    <div class="daterow" id="rangeRow" hidden>
+      <div><label for="dFrom">From</label><input type="date" id="dFrom"></div>
+      <div><label for="dTo">To</label><input type="date" id="dTo"></div>
+    </div>
+    <p class="rnote" id="rangeNote"></p>
     <h3 class="subh">Combos</h3>
-    <div class="bars" id="barsCombo"></div>
+    <div id="pieHost"></div>
+    <div class="legend" id="pieLegend"></div>
     <h3 class="subh">Single flavours (inside the combos)</h3>
     <div class="bars" id="barsFlav"></div>
   </div>
-  <div class="card" style="margin-top:16px">
+</section>
+<section id="v-customers" class="view">
+  <div class="card">
     <span class="pill">Customers</span>
     <h2 style="font-size:28px">Customer list</h2>
     <div class="chips" id="listChips"></div>
     <div class="chips" id="comboChips"></div>
     <input class="srch" id="srch" type="search" placeholder="Search name or mobile" autocomplete="off">
-    <p id="custCount" style="color:var(--muted);margin:10px 0 0"></p>
+    <p id="custCount" style="color:var(--muted);margin:10px 0 12px"></p>
     <ul id="custList" class="list"></ul>
+    <button class="btn ghost morebtn" id="custMore" type="button" hidden>See more</button>
   </div>
-  <div class="card" style="margin-top:16px">
+</section>
+<section id="v-lucky" class="view">
+  <div class="card">
     <span class="pill">Lucky</span>
     <h2 style="font-size:28px">Lucky winners</h2>
     <p style="color:var(--muted);margin:6px 0 12px">Tap Redeem after you hand over the free ice cream.</p>
     <ul id="winners" class="list"></ul>
   </div>
-  <div class="card" style="margin-top:16px">
+</section>
+<section id="v-payment" class="view">
+  <div class="card">
     <span class="pill">Payment</span>
     <h2 style="font-size:28px">UPI payment QR</h2>
     <p style="color:var(--muted);margin:6px 0 12px">Used for the Pay by QR option. Change it any time, both phones update.</p>
@@ -227,17 +284,9 @@ input:focus{border-color:var(--leaf);outline:none}
     <input id="upiId" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="name@bank">
     <label for="upiName">Name shown to customers</label>
     <input id="upiName" autocomplete="off" maxlength="30" placeholder="Leafy Licks">
-    
     <div class="err" id="upiErr" role="alert"></div>
     <button class="btn alt" id="upiSave" type="button">Save payment details</button>
     <p id="upiState" style="color:var(--muted);margin:10px 0 0"></p>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h3 style="font-size:20px">Today so far</h3>
-    <p id="stats" style="margin:6px 0 4px;color:var(--muted)"></p>
-    <p id="stats2" style="margin:0 0 14px;color:var(--muted)"></p>
-    <button class="btn ghost" id="soundBtn" type="button" style="margin-right:8px">Sound: on</button>
-    <button class="btn ghost" id="reset" type="button">Reset all customers</button>
   </div>
 </section>
 </main>
@@ -275,7 +324,7 @@ input:focus{border-color:var(--leaf);outline:none}
 .list .done{color:var(--leaf);font-weight:700}
 .list .btn{width:auto;font-size:16px;padding:8px 16px;box-shadow:0 3px 0 #D79B1C}
 .empty{color:var(--muted);text-align:center;padding:14px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.nav{position:fixed;z-index:15;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .nav a{flex:1;max-width:180px;text-align:center;text-decoration:none;color:var(--muted);font-weight:700;padding:10px 6px;border-radius:999px;font-size:15px}
 .nav a.on{background:var(--mint);color:var(--ink)}
 .modal{position:fixed;inset:0;background:rgba(43,42,51,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:41}
@@ -345,12 +394,94 @@ body.ordering main{padding-bottom:170px}
 .qrbig{max-width:260px;margin:12px auto 0}
 .payamt{font-family:var(--display);font-weight:800}
 </style>
-<nav class="nav" id="nav" aria-label="Screens" hidden>
-  <a href="#customer" id="n-customer">Get number</a>
-  <a href="#screen" id="n-screen">Shop screen</a>
-  <a href="#cashier" id="n-cashier">Cashier</a>
-  <button type="button" id="lockBtn">Lock</button>
-</nav>
+<div class="dback" id="dback"></div>
+<aside class="drawer" id="drawer" aria-label="Staff menu" aria-hidden="true">
+  <div class="dhead"><img id="dLogo" alt="" width="46" height="46"><div class="dt"><b>Leafy Licks</b><small>Staff menu</small></div><button type="button" id="dClose" aria-label="Close menu">&times;</button></div>
+  <nav class="dlist" aria-label="Staff pages">
+    <p class="dgrp">Shop</p>
+    <a href="#customer" id="n-customer">Get number<small>locks staff mode</small></a>
+    <a href="#screen" id="n-screen">Shop screen</a>
+    <p class="dgrp">Cashier</p>
+    <a href="#orders" id="n-orders">Orders</a>
+    <a href="#today" id="n-today">Today so far</a>
+    <p class="dgrp">Insights</p>
+    <a href="#popular" id="n-popular">Popularity</a>
+    <a href="#customers" id="n-customers">Customer list</a>
+    <a href="#lucky" id="n-lucky">Lucky winners</a>
+    <p class="dgrp">Settings</p>
+    <a href="#payment" id="n-payment">Payment</a>
+  </nav>
+  <button type="button" id="lockBtn">Lock staff mode</button>
+</aside>
+<style>
+.staffbar{position:sticky;top:0;z-index:18;background:var(--bg);border-bottom:2px solid var(--line)}
+.staffbar[hidden]{display:none}
+.sbin{max-width:560px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+#menuBtn{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:var(--pink);color:#2B2A33;font:800 17px var(--display);padding:8px 16px 8px 12px;box-shadow:0 3px 0 #D95D82;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menuBtn:active{transform:translateY(3px);box-shadow:0 0 0 #D95D82}
+.b3{display:flex;flex-direction:column;gap:4px;width:20px}
+.b3 i{display:block;height:3px;border-radius:3px;background:#2B2A33;transition:transform .25s,opacity .25s}
+#menuBtn[aria-expanded="true"] .b3 i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menuBtn[aria-expanded="true"] .b3 i:nth-child(2){opacity:0}
+#menuBtn[aria-expanded="true"] .b3 i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.ptitle{font:800 20px var(--display);color:var(--leaf);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:70px}
+.dback{position:fixed;inset:0;background:rgba(43,42,51,.55);opacity:0;pointer-events:none;transition:opacity .28s;z-index:46}
+.dback.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,330px);background:var(--card);z-index:47;display:flex;flex-direction:column;border-radius:0 30px 30px 0;box-shadow:10px 0 34px rgba(43,42,51,.28);transform:translateX(-104%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.3,1),visibility 0s .32s;overflow-y:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.drawer.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.3,1),visibility 0s}
+.dhead{display:flex;align-items:center;gap:12px;padding:18px 16px 12px;background:linear-gradient(160deg,var(--pink-soft),transparent)}
+.dhead img{width:46px;height:46px;object-fit:contain}
+.dt{flex:1;min-width:0}
+.dt b{display:block;font:800 22px var(--display);color:var(--leaf);line-height:1.1}
+.dt small{color:var(--muted);font-weight:700}
+#dClose{border:0;background:var(--bg);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+.dlist{display:flex;flex-direction:column;padding:2px 0 8px}
+.dgrp{margin:14px 22px 4px;font:800 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dlist a{display:flex;align-items:center;gap:8px;margin:2px 12px;padding:12px 14px;border-radius:16px;font:700 18px var(--body);color:var(--ink);text-decoration:none;opacity:0;transform:translateX(-16px);-webkit-tap-highlight-color:transparent}
+.dlist a small{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700}
+.dlist a.on{background:var(--mint);box-shadow:inset 5px 0 0 var(--pink)}
+.drawer.on .dlist a{animation:ditem .38s ease-out forwards;animation-delay:calc(var(--i,0)*38ms + 110ms)}
+@keyframes ditem{to{opacity:1;transform:none}}
+#lockBtn{margin:auto 16px 0;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 17px var(--display);padding:12px;border-radius:999px;cursor:pointer}
+.view.on{animation:pagein .35s ease-out backwards}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:12px 14px;animation:slidein .4s ease-out backwards}
+.tile:nth-child(2){animation-delay:.05s}.tile:nth-child(3){animation-delay:.1s}.tile:nth-child(4){animation-delay:.15s}.tile:nth-child(5){animation-delay:.2s}.tile:nth-child(6){animation-delay:.25s}.tile:nth-child(7){animation-delay:.3s}.tile:nth-child(8){animation-delay:.35s}
+.tile b{display:block;font:800 28px var(--display);color:var(--leaf);line-height:1.1}
+.tile.hot b{color:#D95D82}
+.tile span{color:var(--muted);font-size:13px;font-weight:700}
+.daterow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.daterow[hidden]{display:none}
+.daterow label{margin:8px 0 4px;font-size:14px}
+.daterow input{padding:10px 12px;font-size:16px;border-radius:14px}
+.rnote{color:var(--muted);margin:10px 0 0;font-weight:700}
+.pie{position:relative;width:220px;height:220px;margin:14px auto 6px}
+.pie svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pie circle{fill:none;stroke-width:6.4}
+.pie circle.sl{animation:piein .9s cubic-bezier(.3,.9,.3,1) backwards}
+@keyframes piein{from{stroke-dasharray:0 100}}
+.pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.pc b{font:800 40px var(--display);color:var(--ink);line-height:1}
+.pc small{color:var(--muted);font-weight:700}
+.legend{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.lg{display:flex;align-items:center;gap:10px;font-weight:700;animation:slidein .4s ease-out backwards}
+.lg i{width:14px;height:14px;border-radius:50%;flex:none}
+.lg span{flex:1;min-width:0}
+.lg b{font-weight:800}
+.lg em{font-style:normal;color:var(--muted);min-width:44px;text-align:right}
+.morebtn{margin:14px auto 0;display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.morebtn[hidden]{display:none}
+.paytick{width:84px;height:84px;margin:0 auto 4px;border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;animation:tickpop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.paytick[hidden]{display:none}
+.paytick svg{width:48px;height:48px;stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.paytick path{stroke-dasharray:40;stroke-dashoffset:40;animation:tickdraw .45s .25s ease-out forwards}
+@keyframes tickpop{from{transform:scale(.3);opacity:0}}
+@keyframes tickdraw{to{stroke-dashoffset:0}}
+#payInfo.paid .payamt{color:var(--leaf)}
+@media (prefers-reduced-motion:reduce){.drawer,.dback{transition:none}.drawer.on .dlist a{animation:none;opacity:1;transform:none}.pie circle.sl,.view.on,.tile,.lg,.paytick,.paytick path{animation:none}.paytick path{stroke-dashoffset:0}}
+</style>
 <style>
 .lucky{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#FFD9E3 0,#FF86A8 60%,#E9608A 100%);color:#2B2A33}
 .lucky.on{display:flex;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
@@ -405,7 +536,7 @@ body.ordering main{padding-bottom:170px}
   var LUCKY_EVERY = 50;            // every 50th customer eats free
   var FIRST_FREE = true;           // customer #1 is lucky too
   var KEY = "leafylicks-v1";
-  var ADMIN_PIN = "211299";          // change this to your own staff PIN
+  var PIN_SALT = "3063d4f56c3ea5d1", PIN_HASH = "36150edab416c82f6e84b23eb9dfbab9da452aad2956f80af69644ac674aeced";   // staff PIN is stored only as a salted hash
   var admin = false;               // the app always opens in public mode
   var LUCKY_FREE = 1;              // how many ice creams the lucky customer gets free
   var MENU = [
@@ -459,21 +590,42 @@ body.ordering main{padding-bottom:170px}
   }
 
   // ---- views
-  var views = ["customer","screen","cashier"];
+  var views = ["customer","screen","orders","today","popular","customers","lucky","payment"];
+  var TITLES = {screen:"Shop screen", orders:"Orders", today:"Today so far", popular:"Popularity", customers:"Customer list", lucky:"Lucky winners", payment:"Payment"};
+  var lastRoute = "";
+  function openDrawer(){
+    $("drawer").classList.add("on"); $("dback").classList.add("on");
+    $("drawer").setAttribute("aria-hidden","false"); $("menuBtn").setAttribute("aria-expanded","true");
+  }
+  function closeDrawer(){
+    $("drawer").classList.remove("on"); $("dback").classList.remove("on");
+    $("drawer").setAttribute("aria-hidden","true"); $("menuBtn").setAttribute("aria-expanded","false");
+  }
   function route(){
     var h = (location.hash||"").replace("#","");
+    if(h==="cashier") h = "orders";
     if(views.indexOf(h)<0 || !admin) h = "customer";
-    $("nav").hidden = !admin;
+    if(h==="customer") admin = false;   // opening the customer screen locks staff mode: the PIN is needed again
+    $("staffbar").hidden = !admin;
     $("staffBtn").hidden = admin;
-    document.body.style.paddingBottom = admin ? "84px" : "24px";
+    document.body.style.paddingBottom = "24px";
+    closeDrawer();
     views.forEach(function(v){
       $("v-"+v).classList.toggle("on", v===h);
-      $("n-"+v).classList.toggle("on", v===h);
+      var nl = $("n-"+v); if(nl) nl.classList.toggle("on", v===h);
     });
+    txt($("pageTitle"), TITLES[h] || "");
+    if(h!==lastRoute){ lastRoute = h; window.scrollTo(0,0); }
     sheet(h==="customer"); showSync();
     render();
   }
   window.addEventListener("hashchange", route);
+  Array.prototype.forEach.call(document.querySelectorAll("#drawer .dlist a"), function(a,i){
+    a.style.setProperty("--i", i); a.addEventListener("click", closeDrawer);
+  });
+  $("menuBtn").addEventListener("click", function(){ $("drawer").classList.contains("on") ? closeDrawer() : openDrawer(); });
+  $("dClose").addEventListener("click", closeDrawer);
+  $("dback").addEventListener("click", closeDrawer);
 
   // ---- render
   function progressTo(count){
@@ -483,6 +635,7 @@ body.ordering main{padding-bottom:170px}
     return Math.max(4, Math.min(100, ((count - prev)/span)*100));
   }
   function render(){
+    refreshPayInfo();
     var count = mem.count, nxt = nextLucky(count);
     txt($("nextLucky"), "#"+nxt);
     $("scrBar").style.width = progressTo(count)+"%";
@@ -562,6 +715,10 @@ body.ordering main{padding-bottom:170px}
     insights();
     var todays = mem.entries.filter(function(e){return e.day===t;}).length;
     txt($("stats"), todays+" customers today, "+mem.count+" in total, "+wins.filter(function(e){return e.redeemed;}).length+" of "+wins.length+" free ice creams given.");
+    txt($("tCust"), todays); txt($("tWait"), pendList.length+paidList.length);
+    txt($("tServed"), todaysOrders.filter(function(o){return o.done;}).length);
+    txt($("tSales"), "\u20B9"+sales); txt($("tPaid"), "\u20B9"+paidSales); txt($("tTotal"), mem.count);
+    txt($("tCash"), "\u20B9"+cashSales); txt($("tQr"), "\u20B9"+qrSales);
   }
 
   // ---- join
@@ -610,10 +767,11 @@ body.ordering main{padding-bottom:170px}
       txt(err,"Couldn't reach the internet. Please check the connection and try again.");
     });
   });
-  $("again").addEventListener("click", function(){
-    $("joinForm").reset(); txt($("err"),"");
-    $("resultCard").hidden = true; $("orderCard").hidden = true; sheet(false); $("formCard").hidden = false; $("name").focus();
-  });
+  function resetCustomer(){
+    $("joinForm").reset(); txt($("err"),""); shownOrder = null;
+    $("resultCard").hidden = true; $("orderCard").hidden = true; sheet(false); $("formCard").hidden = false;
+  }
+  $("again").addEventListener("click", function(){ resetCustomer(); $("name").focus(); });
 
   // ---- order step
   var draft = [], cur = null, curRepeat = false;
@@ -656,7 +814,7 @@ body.ordering main{padding-bottom:170px}
   }
   function startOrder(en, repeat){
     cur = en; curRepeat = repeat; draft = MENU.map(function(){return 0;});
-    $("formCard").hidden = true; $("resultCard").hidden = true; $("orderCard").hidden = false; sheet(true); $("payInfo").hidden = true;
+    $("formCard").hidden = true; $("resultCard").hidden = true; $("orderCard").hidden = false; sheet(true); $("payInfo").hidden = true; shownOrder = null;
     txt($("ordName"), en.name); txt($("ordErr"), ""); $("ordLucky").hidden = !luckyNow();
     drawMenu(); window.scrollTo(0,0);
   }
@@ -673,19 +831,38 @@ body.ordering main{padding-bottom:170px}
     txt($("mySub"), repeat ? "Your order is with the cashier." : (en.lucky ? "Your first ice cream is on us." : "Your order is with the cashier. You're in the lucky draw."));
     txt(line, order.items.map(function(it){return it.q+" \u00D7 "+it.name;}).join(", ")+" \u00B7 Total \u20B9"+order.total);
     line.hidden = false;
-    if(order.total>0 && (order.method==="cash" || order.method==="qr")){
-      var host = $("payQrHost");
-      if(order.method==="qr" && pay.upi && window.LLQR){
-        host.innerHTML = window.LLQR(upiLink(order)); host.hidden = false;
-        txt($("payAmt"), "Pay \u20B9"+order.total);
-        txt($("payNote"), "Scan with any UPI app. Then tell the cashier.");
-      } else {
-        host.hidden = true; host.textContent = "";
-        txt($("payAmt"), "Pay \u20B9"+order.total+" in cash");
-        txt($("payNote"), "Please give the cash to the cashier.");
-      }
-      $("payInfo").hidden = false;
+    shownOrder = order; wasPaid = !!order.paid; $("payInfo").dataset.sig = ""; drawPayInfo(order);
+  }
+  var shownOrder = null, wasPaid = false;
+  function drawPayInfo(order){
+    var box = $("payInfo"), host = $("payQrHost");
+    var o = (order && order.id && ordMap[order.id]) || order;
+    if(!o || !(o.total>0) || (o.method!=="cash" && o.method!=="qr")){ box.hidden = true; return; }
+    var sig = (o.id||"")+"|"+(o.paid?1:0)+"|"+o.method+"|"+pay.upi+"|"+o.total;
+    if(box.dataset.sig===sig && !box.hidden) return;
+    box.dataset.sig = sig; box.hidden = false;
+    if(o.paid){
+      host.hidden = true; host.textContent = ""; $("payTick").hidden = false; box.classList.add("paid");
+      txt($("payAmt"), "Payment received"); txt($("payNote"), "Thank you! Enjoy your ice cream.");
+      return;
     }
+    $("payTick").hidden = true; box.classList.remove("paid");
+    if(o.method==="qr" && pay.upi && window.LLQR){
+      host.innerHTML = window.LLQR(upiLink(o)); host.hidden = false;
+      txt($("payAmt"), "Pay \u20B9"+o.total);
+      txt($("payNote"), "Scan with any UPI app. Then tell the cashier.");
+    } else {
+      host.hidden = true; host.textContent = "";
+      txt($("payAmt"), "Pay \u20B9"+o.total+" in cash");
+      txt($("payNote"), "Please give the cash to the cashier.");
+    }
+  }
+  function refreshPayInfo(){
+    if(!shownOrder || $("resultCard").hidden) return;
+    var live = (shownOrder.id && ordMap[shownOrder.id]) || shownOrder;
+    if(live.paid && !wasPaid) sfx("cash");
+    wasPaid = !!live.paid;
+    drawPayInfo(shownOrder);
   }
   $("menuList").addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b || b.dataset.i===undefined) return;
@@ -727,7 +904,7 @@ body.ordering main{padding-bottom:170px}
   $("skipOrder").addEventListener("click", function(){ showResultOrder(cur, curRepeat, null); });
 
   // ---- popularity + customer list
-  var fDay = "today", fCombo = -1, fQ = "", fList = 0; // fList: 0 all time, 1 today, 2 lucky only
+  var fRange = 0, fFrom = "", fTo = "", fCombo = -1, fQ = "", fList = 0, custShow = 5; // fRange: 0 today, 1 7 days, 2 30 days, 3 all, 4 custom. fList: 0 all time, 1 today, 2 lucky only
   function chipRow(host, labels, cur, cb){
     host.textContent = "";
     labels.forEach(function(l,i){
@@ -748,23 +925,67 @@ body.ordering main{padding-bottom:170px}
       d.appendChild(lb); d.appendChild(tr); d.appendChild(ct); host.appendChild(d);
     });
   }
+  function dstr(d){ var p = function(x){return (x<10?"0":"")+x;}; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+  function rangeBoundsFor(r, f, t2){
+    var t = today(), d;
+    if(r===0) return [t,t];
+    if(r===1){ d = new Date(); d.setDate(d.getDate()-6); return [dstr(d),t]; }
+    if(r===2){ d = new Date(); d.setDate(d.getDate()-29); return [dstr(d),t]; }
+    if(r===3) return ["0000-00-00","9999-99-99"];
+    var lo = f || "0000-00-00", hi = t2 || "9999-99-99";
+    return lo<=hi ? [lo,hi] : [hi,lo];
+  }
+  function rangeBounds(){ return rangeBoundsFor(fRange, fFrom, fTo); }
+  function fmtDay(k){ var p = k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString("en-IN",{day:"numeric",month:"short"}); }
+  var PIE_COLS = ["#FF86A8","#2F8F5B","#FFC247","#8FD6AD","#D9437F","#7A6F8F","#F2A65A"], pieSig = "";
+  function pie(host, legend, rows){
+    var tot = rows.reduce(function(a,r){return a+r[1];},0);
+    var sig = rows.map(function(r){return r[0]+":"+r[1];}).join("|");
+    if(sig===pieSig && host.firstChild) return;
+    pieSig = sig; host.textContent = ""; legend.textContent = "";
+    if(!tot){ var p=document.createElement("p"); p.style.color="var(--muted)"; p.textContent="No orders in this range."; host.appendChild(p); return; }
+    var NS = "http://www.w3.org/2000/svg", wrap = document.createElement("div"); wrap.className = "pie";
+    var svg = document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","0 0 42 42"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Pie chart of combos sold");
+    var track = document.createElementNS(NS,"circle"); track.setAttribute("cx","21"); track.setAttribute("cy","21"); track.setAttribute("r","15.9155"); track.setAttribute("stroke","var(--line)"); svg.appendChild(track);
+    var off = 0, k = 0;
+    rows.forEach(function(r){
+      if(!r[1]) return;
+      var pc = r[1]/tot*100, col = PIE_COLS[k % PIE_COLS.length];
+      var c = document.createElementNS(NS,"circle"); c.setAttribute("class","sl"); c.setAttribute("cx","21"); c.setAttribute("cy","21"); c.setAttribute("r","15.9155");
+      c.setAttribute("stroke", col); c.setAttribute("stroke-dasharray", Math.max(0.5, pc-(rows.filter(function(x){return x[1];}).length>1?0.8:0)).toFixed(2)+" "+(100).toFixed(2)); c.setAttribute("stroke-dashoffset", (-off).toFixed(2));
+      c.style.animationDelay = (k*90)+"ms"; svg.appendChild(c);
+      var li = document.createElement("div"); li.className = "lg"; li.style.animationDelay = (k*60)+"ms";
+      var dot = document.createElement("i"); dot.style.background = col;
+      var nm = document.createElement("span"); nm.textContent = r[0];
+      var ct = document.createElement("b"); ct.textContent = String(r[1]);
+      var pp = document.createElement("em"); pp.textContent = Math.round(pc)+"%";
+      li.appendChild(dot); li.appendChild(nm); li.appendChild(ct); li.appendChild(pp); legend.appendChild(li);
+      off += pc; k++;
+    });
+    wrap.appendChild(svg);
+    var mid = document.createElement("div"); mid.className = "pc"; var mb = document.createElement("b"); mb.textContent = String(tot); var ms = document.createElement("small"); ms.textContent = tot===1 ? "ice cream" : "ice creams"; mid.appendChild(mb); mid.appendChild(ms); wrap.appendChild(mid);
+    host.appendChild(wrap);
+  }
   function insights(){
     var t = today();
-    if(fDay==="all" || fList!==1) ensureHistory(false);
-    chipRow($("dayChips"), ["Today","All time"], fDay==="today"?0:1, function(i){ fDay = i===0?"today":"all"; if(i===1) ensureHistory(false); insights(); });
-    var ords = mem.orders.filter(function(o){ return fDay==="all" || o.day===t; });
+    if(fRange>0 || fList!==1) ensureHistory(false);
+    chipRow($("rangeChips"), ["Today","7 days","30 days","All time","Custom"], fRange, function(i){ fRange = i; if(i>0) ensureHistory(false); insights(); });
+    $("rangeRow").hidden = fRange!==4;
+    var rb = rangeBounds();
+    txt($("rangeNote"), fRange===3 ? "Showing all time" : (rb[0]===rb[1] ? "Showing "+fmtDay(rb[0]) : "Showing "+(rb[0]<"1000"?"the start":fmtDay(rb[0]))+" to "+(rb[1]>"9000"?"today":fmtDay(rb[1]))));
+    var ords = mem.orders.filter(function(o){ return o.day>=rb[0] && o.day<=rb[1]; });
     var combo = MENU.map(function(){return 0;}), flav = {};
     ords.forEach(function(o){ o.items.forEach(function(it){
-      var i = MENU.findIndex(function(m){return m.name===it.name;}); if(i<0) return;
+      var i = MENU.findIndex(function(m){return m.name===it.name;}); if(i<0 || MENU[i].test) return;
       combo[i] += it.q;
       MENU[i].mix.split(" + ").forEach(function(f){ flav[f] = (flav[f]||0) + it.q; });
     }); });
-    bars($("barsCombo"), MENU.map(function(m,i){return [m.name, combo[i]];}).sort(function(a,b){return b[1]-a[1];}), "");
+    pie($("pieHost"), $("pieLegend"), MENU.map(function(m,i){return [m.name, combo[i], m.test];}).filter(function(r){return !r[2];}).sort(function(a,b){return b[1]-a[1];}));
     bars($("barsFlav"), Object.keys(flav).map(function(k){return [k, flav[k]];}).sort(function(a,b){return b[1]-a[1];}), "f");
 
-    chipRow($("comboChips"), ["All"].concat(MENU.map(function(m){return m.name;})), fCombo+1, function(i){ fCombo = i-1; insights(); });
+    chipRow($("comboChips"), ["All"].concat(MENU.map(function(m){return m.name;})), fCombo+1, function(i){ fCombo = i-1; custShow = 5; insights(); });
     var q = fQ.trim().toLowerCase();
-    chipRow($("listChips"), ["All time","Today","Lucky winners"], fList, function(i){ fList = i; insights(); });
+    chipRow($("listChips"), ["All time","Today","Lucky winners"], fList, function(i){ fList = i; custShow = 5; insights(); });
     var rows = mem.entries.filter(function(e){ return fList===0 || (fList===1 ? e.day===t : e.lucky); }).map(function(e){
       var o = null; mem.orders.forEach(function(x){ if(x.n===e.n && x.day===e.day) o = x; });
       return {e:e, o:o};
@@ -775,8 +996,9 @@ body.ordering main{padding-bottom:170px}
     }).reverse();
     txt($("custCount"), rows.length+" customer"+(rows.length===1?"":"s")+(fList===2?" lucky":"")+(fCombo>=0?" who ordered "+MENU[fCombo].name:"")+(fList===1?" today":""));
     var ul = $("custList"); ul.textContent = "";
+    var more = $("custMore"); more.hidden = rows.length<=custShow; txt(more, "See more ("+Math.max(0,rows.length-custShow)+" more)");
     if(!rows.length){ var em=document.createElement("li"); em.className="empty"; em.textContent="No customers match."; ul.appendChild(em); return; }
-    rows.forEach(function(r){
+    rows.slice(0, custShow).forEach(function(r){
       var li=document.createElement("li"); if(r.e.lucky) li.className="lk";
       var n=document.createElement("span"); n.className="n"; n.textContent="#"+r.e.n;
       var w=document.createElement("span"); w.className="w"; w.appendChild(document.createTextNode(r.e.name));
@@ -790,9 +1012,135 @@ body.ordering main{padding-bottom:170px}
       li.appendChild(n); li.appendChild(w); ul.appendChild(li);
     });
   }
-  $("srch").addEventListener("input", function(){ fQ = this.value; insights(); });
+  $("srch").addEventListener("input", function(){ fQ = this.value; custShow = 5; insights(); });
+  $("custMore").addEventListener("click", function(){ custShow += 10; insights(); });
+  $("dFrom").addEventListener("change", function(){ fFrom = this.value; insights(); });
+  $("dTo").addEventListener("change", function(){ fTo = this.value; insights(); });
 
   $("lickHeart").src = $("markImg").src;
+  $("dLogo").src = $("markImg").src;
+
+  // ---- reports: share a summary or export a sales file
+  var eRange = 0, eFrom = "", eTo = "";
+  function fmtDayY(k){ var p = k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
+  function expText(rb){
+    if(eRange===3) return "All time";
+    if(rb[0]===rb[1]) return fmtDayY(rb[0]);
+    return (rb[0]<"1000" ? "the start" : fmtDayY(rb[0]))+" to "+(rb[1]>"9000" ? "today" : fmtDayY(rb[1]));
+  }
+  function drawExp(){
+    chipRow($("expChips"), ["Today","7 days","30 days","All time","Custom"], eRange, function(i){ eRange = i; drawExp(); });
+    $("expDates").hidden = eRange!==4;
+    txt($("expNote"), "Showing "+expText(rangeBoundsFor(eRange, eFrom, eTo)));
+  }
+  $("eFrom").addEventListener("change", function(){ eFrom = this.value; drawExp(); });
+  $("eTo").addEventListener("change", function(){ eTo = this.value; drawExp(); });
+  function withHistory(cb){
+    if(eRange===0){ cb(); return; }
+    txt($("expMsg"), "Getting the orders...");
+    histAt = 0; ensureHistory(true);
+    var tries = 0;
+    (function wait(){ if(!histBusy || ++tries>40){ cb(); } else { setTimeout(wait, 200); } })();
+  }
+  function inR(x, rb){ return x.day>=rb[0] && x.day<=rb[1]; }
+  function buildSummary(rb){
+    var ords = mem.orders.filter(function(o){return inR(o,rb);});
+    var cust = mem.entries.filter(function(e){return inR(e,rb);});
+    var sum = function(f){ return ords.reduce(function(a,o){return a+f(o);},0); };
+    var sales = sum(function(o){return o.total;});
+    var paid = sum(function(o){return o.paid?o.total:0;});
+    var cash = sum(function(o){return o.method==="cash"?o.total:0;});
+    var qr = sum(function(o){return o.method==="qr"?o.total:0;});
+    var served = ords.filter(function(o){return o.done;}).length;
+    var lucky = cust.filter(function(e){return e.lucky;}), given = lucky.filter(function(e){return e.redeemed;}).length;
+    var sold = {}, total = 0;
+    ords.forEach(function(o){ o.items.forEach(function(it){
+      var i = MENU.findIndex(function(m){return m.name===it.name;}); if(i>=0 && MENU[i].test) return;
+      sold[it.name] = (sold[it.name]||0) + it.q; total += it.q;
+    }); });
+    var L = ["Leafy Licks report", expText(rb), "",
+      "Customers: "+cust.length,
+      "Orders: "+ords.length+" ("+served+" served, "+(ords.length-served)+" waiting)",
+      "Ice creams sold: "+total,
+      "Sales: \u20B9"+sales+" (marked paid \u20B9"+paid+")",
+      "Cash \u20B9"+cash+", QR \u20B9"+qr,
+      "Lucky free ice creams given: "+given+" of "+lucky.length];
+    var names = Object.keys(sold).sort(function(a,b){return sold[b]-sold[a];});
+    if(names.length){ L.push("", "Sold:"); names.forEach(function(n){ L.push("- "+n+" x "+sold[n]); }); }
+    return L.join("\n");
+  }
+  function csvCell(v){ v = String(v==null?"":v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+  function buildCsv(rb){
+    var rows = [["Date","Time","Customer no","Name","Mobile","Lucky winner","Items","Total (Rs)","Free (Rs)","Payment","Paid","Served"]];
+    var byKey = {};
+    mem.orders.forEach(function(o){ if(inR(o,rb)){ (byKey[o.day+"|"+o.n] = byKey[o.day+"|"+o.n] || []).push(o); } });
+    var list = [];
+    mem.entries.forEach(function(e){
+      if(!inR(e,rb)) return;
+      var os = byKey[e.day+"|"+e.n];
+      if(os && os.length){ os.forEach(function(o){ list.push({t:o.time||e.time, e:e, o:o}); }); }
+      else list.push({t:e.time, e:e, o:null});
+    });
+    list.sort(function(a,b){return a.t-b.t;});
+    list.forEach(function(r){
+      var d = new Date(r.t), e = r.e, o = r.o;
+      rows.push([e.day, d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}), e.n, e.name, e.mobile, e.lucky?"Yes":"No",
+        o ? o.items.map(function(x){return x.q+" x "+x.name;}).join("; ") : "No order",
+        o ? o.total : 0, o ? (o.free||0) : 0,
+        o ? (o.method==="qr"?"QR":(o.method==="cash"?"Cash":"Free")) : "-",
+        o ? (o.total>0 ? (o.paid?"Yes":"No") : "-") : "-", o ? (o.done?"Yes":"No") : "-"]);
+    });
+    return "\uFEFF" + rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n");
+  }
+  function plugin(n){ var C = window.Capacitor; return C && C.Plugins && C.Plugins[n]; }
+  function shareText(title, text){
+    var S = plugin("Share");
+    if(S && S.share) return S.share({title:title, text:text, dialogTitle:"Share report"});
+    if(navigator.share) return navigator.share({title:title, text:text});
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function(){ txt($("expMsg"), "Copied. Paste it in WhatsApp."); throw 0; });
+    return Promise.reject(new Error("no share"));
+  }
+  function fileName(rb){
+    var a = rb[0]<"1000" ? "start" : rb[0], b = rb[1]>"9000" ? "today" : rb[1];
+    return "LeafyLicks-sales-" + (eRange===3 ? "all" : (rb[0]===rb[1] ? rb[0] : a+"-to-"+b)) + ".csv";
+  }
+  function saveFile(name, csv){
+    var FS = plugin("Filesystem"), S = plugin("Share");
+    if(FS && FS.writeFile && S && S.share){
+      return FS.writeFile({path:name, data:csv, directory:"CACHE", encoding:"utf8"}).then(function(r){
+        return S.share({title:name, files:[r.uri], dialogTitle:"Save or share the sales file"});
+      });
+    }
+    var blob = new Blob([csv], {type:"text/csv"});
+    if(navigator.canShare && window.File){
+      var f = new File([blob], name, {type:"text/csv"});
+      if(navigator.canShare({files:[f]})) return navigator.share({files:[f], title:name});
+    }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    return Promise.resolve();
+  }
+  $("expShare").addEventListener("click", function(){
+    txt($("expMsg"), "");
+    withHistory(function(){
+      var rb = rangeBoundsFor(eRange, eFrom, eTo);
+      shareText("Leafy Licks report", buildSummary(rb)).then(function(){ txt($("expMsg"), "Summary ready to share."); })
+        .catch(function(e){ if(e!==0 && !(e && /cancel|abort/i.test(String(e.message||e)))) txt($("expMsg"), "Couldn't open the share sheet on this phone."); });
+    });
+  });
+  $("expFile").addEventListener("click", function(){
+    txt($("expMsg"), "");
+    withHistory(function(){
+      var rb = rangeBoundsFor(eRange, eFrom, eTo), name = fileName(rb), csv = buildCsv(rb);
+      var n = csv.split("\r\n").length - 1;
+      saveFile(name, csv).then(function(){ txt($("expMsg"), n+" row"+(n===1?"":"s")+" in "+name+"."); })
+        .catch(function(e){
+          if(e && /cancel|abort/i.test(String(e.message||e))) return;
+          shareText(name, csv).then(function(){ txt($("expMsg"), "Shared as text (file saving isn't available here)."); }).catch(function(){ txt($("expMsg"), "Couldn't save the file on this phone."); });
+        });
+    });
+  });
+  drawExp();
 
   // ---- reset (two taps)
   var resetArmed = false, resetTimer;
@@ -898,15 +1246,45 @@ body.ordering main{padding-bottom:170px}
   // ---- staff lock
   function openPin(){ $("pin").value=""; txt($("pinErr"),""); $("pinModal").classList.add("on"); $("pin").focus(); }
   function closePin(){ $("pinModal").classList.remove("on"); }
+  function pinHash(p){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(p), "PBKDF2", false, ["deriveBits"]).then(function(k){
+      return crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode(PIN_SALT), iterations:100000, hash:"SHA-256"}, k, 256);
+    }).then(function(bits){
+      return Array.prototype.map.call(new Uint8Array(bits), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    });
+  }
   function tryPin(){
-    if($("pin").value === ADMIN_PIN){ admin = true; closePin(); location.hash = "screen"; route(); }
-    else { txt($("pinErr"), "Wrong PIN. Try again."); $("pin").select(); }
+    var v = $("pin").value;
+    pinHash(v).then(function(h){
+      if(h === PIN_HASH){ admin = true; closePin(); location.hash = "screen"; route(); }
+      else { txt($("pinErr"), "Wrong PIN. Try again."); $("pin").select(); }
+    }).catch(function(){ txt($("pinErr"), "This phone can't check the PIN. Please update the app."); });
   }
   $("staffBtn").addEventListener("click", openPin);
   $("pinOk").addEventListener("click", tryPin);
   $("pinCancel").addEventListener("click", closePin);
   $("pin").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); tryPin(); } });
   $("lockBtn").addEventListener("click", function(){ admin = false; location.hash = "customer"; route(); });
+
+  // ---- phone back button: close a popup, then go home, then exit the app
+  function backPress(){
+    if($("drawer").classList.contains("on")){ closeDrawer(); return true; }
+    if($("payPick").classList.contains("on")){ $("ppBack").click(); return true; }
+    if($("pinModal").classList.contains("on")){ closePin(); return true; }
+    if($("win").classList.contains("on")){ $("winOk").click(); return true; }
+    if($("lucky").classList.contains("on")){ closeLucky(); return true; }
+    var h = (location.hash||"").replace("#","");
+    if(admin && h && h!=="customer"){ location.hash = "customer"; route(); if(!$("orderCard").hidden || !$("resultCard").hidden) resetCustomer(); return true; }
+    if(!$("orderCard").hidden || !$("resultCard").hidden){ resetCustomer(); return true; }
+    return false;
+  }
+  window.__llBack = backPress;
+  (function(){
+    var C = window.Capacitor, A = C && C.Plugins && C.Plugins.App;
+    if(!A || !A.addListener) return;
+    A.addListener("backButton", function(){ if(!backPress()){ try{ A.exitApp(); }catch(e){} } });
+  })();
 
   // ---- cloud
   var histAt = 0, histBusy = false;
