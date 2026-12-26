@@ -227,7 +227,7 @@ input:focus{border-color:var(--leaf);outline:none}
     <input id="upiId" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="name@bank">
     <label for="upiName">Name shown to customers</label>
     <input id="upiName" autocomplete="off" maxlength="30" placeholder="Leafy Licks">
-    <label style="display:flex;gap:10px;align-items:center;margin:14px 0 0;font-weight:700"><input type="checkbox" id="testItem" style="width:22px;height:22px;flex:none;margin:0"> Show the Rs 1 test ice cream (testing only)</label>
+    
     <div class="err" id="upiErr" role="alert"></div>
     <button class="btn alt" id="upiSave" type="button">Save payment details</button>
     <p id="upiState" style="color:var(--muted);margin:10px 0 0"></p>
@@ -409,21 +409,17 @@ body.ordering main{padding-bottom:170px}
   var admin = false;               // the app always opens in public mode
   var LUCKY_FREE = 1;              // how many ice creams the lucky customer gets free
   var MENU = [
-    {name:"Royal Nutty Bliss", mix:"Malai + Kesar Pista + Rajbhog", tag:"Creamy, rich and nutty", price:60},
-    {name:"Royal Paan Fusion", mix:"Pan Kulfi + Gulkand + Malai", tag:"Sweet paan with creamy flavours", price:60},
-    {name:"Berry Nutty Crush", mix:"Black Currant + Kesar Pista + Malai", tag:"Fruity, creamy and nutty", price:60},
-    {name:"Pink Royal Delight", mix:"Gulkand + Rajbhog + Malai", tag:"Floral, rich and creamy", price:60},
-    {name:"Paan Pistachio Magic", mix:"Pan Kulfi + Kesar Pista + Malai", tag:"Traditional Indian flavour, premium twist", price:60},
-    {name:"Berry Rose Fantasy", mix:"Black Currant + Gulkand + Malai", tag:"Fruity, floral and creamy", price:60}
+    {name:"Royal Nutty Bliss", mix:"Malai + Kesar Pista + Rajbhog", tag:"Creamy, rich and nutty", price:70},
+    {name:"Royal Paan Fusion", mix:"Pan Kulfi + Gulkand + Malai", tag:"Sweet paan with creamy flavours", price:70},
+    {name:"Berry Nutty Crush", mix:"Black Currant + Kesar Pista + Malai", tag:"Fruity, creamy and nutty", price:70},
+    {name:"Pink Royal Delight", mix:"Gulkand + Rajbhog + Malai", tag:"Floral, rich and creamy", price:70},
+    {name:"Paan Pistachio Magic", mix:"Pan Kulfi + Kesar Pista + Malai", tag:"Traditional Indian flavour, premium twist", price:70},
+    {name:"Berry Rose Fantasy", mix:"Black Currant + Gulkand + Malai", tag:"Fruity, floral and creamy", price:70}
   ];
   var TEST_ITEM = {name:"Vanilla (test)", mix:"Vanilla", tag:"Test item to check payments. Rs 1 only.", price:1, test:true};
-  function applyTest(on){
-    var has = MENU.length && MENU[MENU.length-1].test;
-    if(on && !has) MENU.push(TEST_ITEM); else if(!on && has) MENU.pop();
-    if(typeof draft!=="undefined" && cur && $("orderCard") && !$("orderCard").hidden){
-      draft = MENU.map(function(_,i){ return draft[i]||0; }); drawMenu();
-    }
-  }
+  MENU.push(TEST_ITEM);
+  function applyTest(on){}
+
   var FLAVOURS = ["Mango Mania","Kokum Kiss","Guava Glow","Kulfi Dream","Chocolate Cloud","Jamun Jazz","Mint Splash","Orange Zing","Vanilla Velvet","Cardamom Chill"];
   var mem = {count:0, entries:[], orders:[]};
 
@@ -931,11 +927,6 @@ body.ordering main{padding-bottom:170px}
   }
   window.__llHistory = ensureHistory;
   var curDay = today();
-  $("testItem").addEventListener("change", function(){
-    pay.test = $("testItem").checked; applyTest(pay.test); render();
-    cloud("savePayment", {upi:pay.upi, name:pay.name, test:pay.test});
-    txt($("upiState"), pay.test ? "Rs 1 test ice cream is ON. Turn it off before opening the shop." : "Test ice cream is off.");
-  });
   function showSound(){ txt($("soundBtn"), "Sound: "+(soundOn()?"on":"off")); }
   $("soundBtn").addEventListener("click", function(){
     var on = soundOn();
@@ -951,7 +942,6 @@ body.ordering main{padding-bottom:170px}
     var a=$("upiId"), b=$("upiName");
     if(document.activeElement!==a) a.value = pay.upi;
     if(document.activeElement!==b) b.value = pay.name;
-    if(document.activeElement!==$("testItem")) $("testItem").checked = !!pay.test;
     txt($("upiState"), pay.upi ? "QR payments go to "+pay.upi+"." : "No UPI ID saved yet.");
   }
   $("upiSave").addEventListener("click", function(){
